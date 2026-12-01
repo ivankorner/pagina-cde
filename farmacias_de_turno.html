@@ -277,12 +277,12 @@
       <section aria-labelledby="cdeFarmCalendarTitle">
         <header class="cde-farm__section-head">
           <p class="cde-farm__section-kicker">01 · Cronograma</p>
-          <h2 id="cdeFarmCalendarTitle">Turnos de noviembre 2026</h2>
+          <h2 id="cdeFarmCalendarTitle">Turnos de diciembre 2026</h2>
           <p>El día de la fecha se marca automáticamente. Seleccioná cualquier día para consultar el detalle de la farmacia asignada.</p>
         </header>
         <div class="cde-farm__calendar-wrap">
           <div class="cde-farm__calendar-title">
-            <h3>Noviembre 2026</h3>
+            <h3>Diciembre 2026</h3>
             <div class="cde-farm__legend" aria-label="Referencias del calendario">
               <span class="cde-farm__legend-item"><span class="cde-farm__legend-dot cde-farm__legend-dot--today"></span>Fecha actual</span>
               <span class="cde-farm__legend-item"><span class="cde-farm__legend-dot"></span>Turno cargado</span>
@@ -322,7 +322,7 @@
       <section class="cde-farm__map" aria-labelledby="cdeFarmMapTitle">
         <div class="cde-farm__map-copy">
           <h2 id="cdeFarmMapTitle">Ubicá farmacias en Eldorado</h2>
-          <p>Cada punto del mapa es una farmacia del cronograma. Tocá un marcador para ver la dirección, el teléfono y el enlace a Google Maps. Para una indicación precisa, usá el botón “Cómo llegar”.</p>
+          <p>El mapa muestra las farmacias con ubicación disponible. Tocá un marcador para ver sus datos. Algunas direcciones del cronograma difieren de los registros anteriores; confirmá la ubicación antes de acercarte.</p>
           <a class="cde-farm__map-link" href="https://www.google.com/maps/search/farmacias+Eldorado+Misiones" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>Ver mapa completo</a>
         </div>
         <div class="cde-farm__map-frame" id="cdeFarmMap" role="group" aria-label="Mapa de ubicaciones de las farmacias del cronograma">
@@ -340,13 +340,13 @@
     /* Para publicar otro mes: cambiar year, month y turns. month usa 1 para enero. */
     var config = {
       year: 2026,
-      month: 11,
+      month: 12,
       turns: {
-        1: 'jesus', 2: '9-de-julio-iv', 3: 'solidaria', 4: 'renacer', 5: 'del-norte', 6: 'farmacity', 7: 'el-alba',
-        8: 'la-plaza', 9: 'eldorado', 10: 'grobli-2', 11: 'oeste-2', 12: 'farmanic', 13: '9-de-julio-iv',
-        14: 'tiemann-ii', 15: 'bienestar', 16: 'gema', 17: 'la-buena-nina', 18: 'jesus', 19: '9-de-julio-iv',
-        20: 'solidaria', 21: 'renacer', 22: 'del-norte', 23: 'farmacity', 24: 'el-alba', 25: 'la-plaza',
-        26: 'eldorado', 27: 'grobli-2', 28: 'oeste-2', 29: 'farmanic', 30: '9-de-julio-iv'
+        1: 'tiemann-ii', 2: 'bienestar', 3: 'gema', 4: 'la-buena-nina', 5: 'jesus', 6: '9-de-julio-iv', 7: 'solidaria',
+        8: 'del-norte', 9: 'farmacity', 10: 'el-alba', 11: 'la-plaza', 12: 'eldorado', 13: 'grobli-2',
+        14: 'oeste-2', 15: 'farmanic', 16: '9-de-julio-iv', 17: 'tiemann-ii', 18: 'bienestar', 19: 'la-buena-nina',
+        20: 'gema', 21: 'jesus', 22: '9-de-julio-iv', 23: 'solidaria', 24: 'del-norte', 25: 'farmacity',
+        26: 'el-alba', 27: 'la-plaza', 28: 'eldorado', 29: 'grobli-2', 30: 'farmanic', 31: '9-de-julio-iv'
       }
     };
 
@@ -368,6 +368,36 @@
       'renacer': { coords: [-26.4072631, -54.6118560], name: 'Renacer', address: 'Av. San Martín 1390, km 3', phone: '', map: 'https://www.google.com/maps/search/?api=1&query=Farmacia+Renacer+Av.+San+Martin+1390+Eldorado+Misiones', source: '' },
       'el-alba': { coords: [-26.4083242, -54.5895100], name: 'El Alba', address: 'Av. San Martín Este 3181, km 10', phones: ['03751 424713'], map: 'https://www.google.com/maps/dir/?api=1&destination=-26.4083242,-54.5895100', source: 'https://www.farmacerca.com/misiones/eldorado/el-alba/', note: 'La dirección 3181 y el teléfono coinciden con el cronograma y otras fuentes locales.' }
     };
+
+    /* Direcciones del cronograma de diciembre; las ubicaciones divergentes requieren confirmación. */
+    var decemberAddresses = {
+      'tiemann-ii': 'Km 9 · Jujuy casi Cuyo, junto a Panadería Praga',
+      'bienestar': 'Km 9 · Claudio Rodrigo 114',
+      'gema': 'Km 9 · Hipólito Irigoyen 1157 esq. Necochea',
+      'la-buena-nina': 'Km 4 · Zettelmann 400',
+      'jesus': 'Km 10 · Av. San Martín, próximo vidriería Merenda',
+      '9-de-julio-iv': 'Km 6 · Av. San Martín 324, frente a Gendarmería',
+      'solidaria': 'Km 10 · Frente Emergencias del SAMIC',
+      'del-norte': 'Km 3 · Av. San Martín',
+      'farmacity': 'Km 9 · Av. San Martín esq. Córdoba',
+      'el-alba': 'Km 10 · Av. San Martín E N° 3192',
+      'la-plaza': 'San Juan y Lowe',
+      'eldorado': 'Km 6 · Sarmiento 359',
+      'grobli-2': 'Km 9 · Detrás de la terminal de ómnibus',
+      'oeste-2': 'Km 5 · Av. San Martín "O" N° 246',
+      'farmanic': 'Km 10 · Batalla de Obligado 3072'
+    };
+    Object.keys(decemberAddresses).forEach(function (key) {
+      pharmacies[key].address = decemberAddresses[key];
+    });
+    pharmacies['grobli-2'].note = 'Otros directorios indican Lowe 302 o Lowe 354. Confirmá la ubicación antes de acercarte.';
+    pharmacies.solidaria.note = 'El punto del mapa es aproximado; confirmá la ubicación antes de acercarte.';
+    ['tiemann-ii', 'gema', 'farmacity', 'eldorado', 'el-alba'].forEach(function (key) {
+      var item = pharmacies[key];
+      delete item.coords;
+      item.map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Farmacia ' + item.name + ' ' + item.address + ' Eldorado Misiones');
+      item.note = 'La dirección del cronograma difiere de registros anteriores. Confirmá la ubicación antes de acercarte.';
+    });
 
     var root = document.getElementById('cde-farmacias-turno');
     if (!root) return;
